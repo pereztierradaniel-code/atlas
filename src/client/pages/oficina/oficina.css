@@ -1,0 +1,825 @@
+/* Oficina de subagentes · mismo estilo que Atlas: azul medianoche, líneas cian y pantallas que brillan. */
+.oficina {
+  --of-bg: #0a1224;
+  --of-bd: rgba(56, 189, 248, 0.42);
+  --of-ac: #38bdf8;
+  --of-ac2: #7dd3fc;
+  --of-tx: #e6f0ff;
+  --of-mu: rgba(230, 240, 255, 0.62);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(180px, 17%) minmax(0, 1fr) minmax(290px, 25%);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--of-bg);
+  color: var(--of-tx);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.oficina *,
+.oficina *::before,
+.oficina *::after {
+  box-sizing: border-box;
+}
+.of-fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.of-cabecera {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 12px 20px 10px;
+  border-bottom: 1px solid var(--of-bd);
+}
+.of-marca {
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--of-ac2);
+}
+.of-donde {
+  font-weight: 600;
+}
+.of-fase {
+  color: var(--of-mu);
+  font-variant-numeric: tabular-nums;
+}
+.of-ejemplo {
+  margin-left: auto;
+  padding: 1px 10px;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  border-radius: 999px;
+  color: #fbbf24;
+  font-size: 12px;
+}
+
+.of-lateral {
+  position: relative;
+  min-height: 0;
+  padding: 8px 4px 8px 12px;
+  border-right: 1px solid rgba(56, 189, 248, 0.2);
+}
+.of-centro {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 12px 44px;
+}
+.of-edificio,
+.of-plan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+.of-plan text,
+.of-edificio text {
+  user-select: none;
+}
+
+.of-leyenda {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--of-mu);
+  font-size: 12px;
+}
+.of-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.of-leyenda i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.of-escenas {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 62%;
+}
+.of-escenas button {
+  padding: 4px 11px;
+  border: 1px solid var(--of-bd);
+  border-radius: 999px;
+  background: rgba(11, 22, 42, 0.7);
+  color: var(--of-tx);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.of-escenas button:hover {
+  border-color: var(--of-ac2);
+}
+.of-escenas button[aria-pressed='true'] {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--of-ac2);
+}
+.of-escenas button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Planta ───────────────────────────────────────────── */
+.of-borde {
+  stroke: rgba(56, 189, 248, 0.55);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.of-cuadricula polyline {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.07);
+  stroke-width: 0.6;
+}
+.of-caja polygon {
+  stroke: rgba(125, 211, 252, 0.5);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.of-suelo-sala {
+  fill: rgba(30, 58, 104, 0.42);
+  stroke: rgba(56, 189, 248, 0.35);
+  stroke-width: 0.7;
+  transition: fill 0.6s;
+}
+.of-sala.activa .of-suelo-sala {
+  fill: rgba(44, 92, 164, 0.6);
+}
+.of-sala-fumadores .of-suelo-sala {
+  fill: rgba(52, 68, 96, 0.5);
+}
+.of-tabla {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.13);
+  stroke-width: 0.6;
+}
+.of-cristal {
+  fill: rgba(56, 189, 248, 0.06);
+}
+.of-muro-alto .of-cristal {
+  fill: rgba(56, 189, 248, 0.09);
+}
+.of-montante {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.38);
+  stroke-width: 0.7;
+}
+.of-canto {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.of-baranda .of-canto {
+  stroke: rgba(125, 211, 252, 0.75);
+}
+.of-filo {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px #38bdf8);
+}
+.of-teclado {
+  fill: rgba(56, 189, 248, 0.3);
+  stroke: rgba(125, 211, 252, 0.5);
+  stroke-width: 0.4;
+}
+.of-cajon {
+  fill: rgba(6, 14, 30, 0.4);
+  stroke: rgba(125, 211, 252, 0.4);
+  stroke-width: 0.5;
+}
+.of-pantalla {
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.65));
+}
+.of-rotulo {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  fill: rgba(125, 211, 252, 0.62);
+}
+.of-rotulo-piso {
+  font-size: 11px;
+  letter-spacing: 4px;
+  fill: rgba(125, 211, 252, 0.3);
+}
+.of-rotulo-obras {
+  font-size: 20px;
+  letter-spacing: 5px;
+  fill: rgba(245, 158, 11, 0.62);
+}
+.of-etiqueta text {
+  font-weight: 600;
+}
+.of-aviso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: of-latido 1.2s ease-in-out infinite;
+}
+.of-led,
+.ofb-baliza {
+  animation: of-parpadeo 2.4s steps(2, jump-none) infinite;
+}
+@keyframes of-latido {
+  50% {
+    transform: scale(1.22);
+  }
+}
+@keyframes of-parpadeo {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── Edificio ─────────────────────────────────────────── */
+.of-edificio polygon {
+  stroke: rgba(56, 189, 248, 0.45);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.ofb-solar {
+  fill: #0c1830;
+}
+.ofb-cuerpo .ofb-sur {
+  fill: #12213d;
+}
+.ofb-cuerpo .ofb-este {
+  fill: #0c1830;
+}
+.ofb-cuerpo .ofb-tapa {
+  fill: #1a2f55;
+}
+.ofb-forjado .ofb-sur {
+  fill: #203c6c;
+}
+.ofb-forjado .ofb-este {
+  fill: #182e56;
+}
+.ofb-forjado .ofb-tapa {
+  fill: #2c4d85;
+}
+.of-edificio .ofb-ventana {
+  fill: rgba(56, 189, 248, 0.07);
+  stroke: rgba(56, 189, 248, 0.3);
+  stroke-width: 0.5;
+}
+.of-edificio .ofb-ventana.on {
+  fill: #7dd3fc;
+  filter: drop-shadow(0 0 3px #38bdf8);
+}
+.of-edificio .ofb-piso.ocupado .ofb-ventana.on {
+  fill: #e0f2fe;
+}
+.ofb-piso {
+  cursor: pointer;
+  outline: none;
+}
+.ofb-piso.obras .ofb-cuerpo,
+.ofb-piso.obras .ofb-forjado {
+  opacity: 0.6;
+}
+.of-edificio .ofb-cinta {
+  stroke: #f59e0b;
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+.ofb-obras {
+  font-size: 6.4px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  fill: #fbbf24;
+}
+.ofb-guia {
+  stroke: rgba(125, 211, 252, 0.45);
+  stroke-width: 0.7;
+}
+.ofb-num {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--of-mu);
+}
+.ofb-nombre {
+  font-size: 8.6px;
+  fill: rgba(230, 240, 255, 0.5);
+}
+.of-edificio .ofb-piso:hover .ofb-cuerpo polygon,
+.of-edificio .ofb-piso.sel .ofb-cuerpo polygon,
+.of-edificio .ofb-piso.sel .ofb-forjado polygon {
+  stroke: #7dd3fc;
+  stroke-width: 1.3;
+}
+.ofb-piso.sel .ofb-num {
+  fill: #7dd3fc;
+}
+.ofb-piso.sel .ofb-nombre {
+  fill: var(--of-tx);
+}
+.ofb-piso.sel .ofb-guia {
+  stroke: #7dd3fc;
+  stroke-width: 1.2;
+}
+.of-edificio .ofb-piso:focus-visible .ofb-cuerpo polygon {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.ofb-antena {
+  stroke: #7dd3fc;
+  stroke-width: 1;
+}
+.ofb-baliza {
+  fill: #f87171;
+  filter: drop-shadow(0 0 3px #f87171);
+}
+
+/* ── Móvil: el edificio pasa a una franja arriba ──────── */
+@media (max-width: 760px) {
+  .oficina {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 22vh minmax(0, 1fr) auto;
+  }
+  .of-lateral {
+    border-right: 0;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  .of-cabecera {
+    padding: 10px 16px 8px;
+  }
+  .of-centro {
+    padding: 44px 6px 40px;
+  }
+  .of-escenas {
+    left: 12px;
+    right: 12px;
+    top: 8px;
+    max-width: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  .of-escenas button {
+    flex: none;
+  }
+}
+/* ── Parte 4: gestos y movimiento de las personitas ───── */
+/* Los grupos animados giran alrededor de su origen local (el hombro, los pies): así lo hace SVG por defecto. */
+.of-figura,
+.of-etiqueta-g {
+  cursor: pointer;
+}
+.of-etiqueta-g:focus {
+  outline: none;
+}
+.of-etiqueta-g:focus-visible .of-etiqueta rect {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.of-seleccion {
+  fill: rgba(56, 189, 248, 0.16);
+  stroke: #7dd3fc;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+  animation: of-gira 6s linear infinite;
+}
+.of-asiento {
+  transition: transform 0.35s ease-out;
+}
+.of-entrada polygon {
+  fill: rgba(56, 189, 248, 0.08);
+  stroke: rgba(125, 211, 252, 0.35);
+  stroke-width: 0.8;
+}
+.of-entrada polyline {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.45);
+  stroke-width: 1.2;
+}
+
+/* Respirar: todos menos quien anda o se ha quedado quieto esperando a Dani. */
+.of-persona .of-cuerpo {
+  animation: of-respira 3.6s ease-in-out infinite;
+  animation-delay: var(--of-d, 0s);
+}
+.of-g-quieto .of-cuerpo,
+.of-andando .of-cuerpo {
+  animation: none;
+}
+/* Andar: piernas alternas, balanceo de brazos y un pequeño bote. */
+.of-andando .of-pierna-a {
+  animation: of-paso 0.5s ease-in-out infinite;
+}
+.of-andando .of-pierna-b {
+  animation: of-paso 0.5s ease-in-out -0.25s infinite;
+}
+.of-andando .of-asiento {
+  animation: of-bote 0.25s ease-in-out infinite alternate;
+}
+.of-bal-a {
+  animation: of-balanceo 0.5s ease-in-out infinite alternate;
+}
+.of-bal-b {
+  animation: of-balanceo 0.5s ease-in-out -0.5s infinite alternate;
+}
+/* Teclear: las dos manos a destiempo. */
+.of-tecla-a {
+  animation: of-tecla 0.32s ease-in-out infinite alternate;
+  animation-delay: var(--of-d, 0s);
+}
+.of-tecla-b {
+  animation: of-tecla 0.27s ease-in-out infinite alternate-reverse;
+  animation-delay: var(--of-d, 0s);
+}
+/* Leer: el papel sube y baja un poco. */
+.of-g-lee .of-papel {
+  animation: of-hoja 2.8s ease-in-out infinite;
+  animation-delay: var(--of-d, 0s);
+}
+/* Hablar en la reunión. */
+.of-gesticula {
+  animation: of-gesto 1.6s ease-in-out infinite;
+  animation-delay: var(--of-d, 0s);
+}
+/* Fumar: se lleva el cigarro a la boca, echa una bocanada y el humo sube. */
+.of-calada {
+  animation: of-calada 5s ease-in-out infinite;
+  animation-delay: var(--of-d, 0s);
+}
+.of-bocanada {
+  opacity: 0;
+  animation: of-bocanada 5s ease-out infinite;
+  animation-delay: var(--of-d, 0s);
+}
+.of-humo {
+  animation: of-humo 2.6s ease-in-out infinite;
+}
+@keyframes of-respira {
+  50% {
+    transform: translateY(-0.6px);
+  }
+}
+@keyframes of-paso {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.2px);
+  }
+}
+@keyframes of-bote {
+  to {
+    transform: translateY(-0.9px);
+  }
+}
+@keyframes of-balanceo {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes of-tecla {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes of-hoja {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes of-gesto {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-22deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes of-calada {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  65%,
+  78% {
+    transform: rotate(-120deg);
+  }
+}
+@keyframes of-bocanada {
+  0%,
+  80% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  86% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -8px) scale(1.6);
+  }
+}
+@keyframes of-humo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-2px);
+  }
+}
+@keyframes of-gira {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* ── Resumen al pulsar una personita ──────────────────── */
+.of-resumen {
+  position: absolute;
+  right: 16px;
+  bottom: 40px;
+  width: min(300px, calc(100% - 32px));
+  max-height: calc(100% - 130px);
+  overflow-y: auto;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--of-bd);
+  border-radius: 12px;
+  background: rgba(8, 16, 34, 0.94);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.08) inset;
+  backdrop-filter: blur(6px);
+  animation: of-aparece 0.18s ease-out;
+}
+.of-resumen:focus {
+  outline: none;
+}
+.of-resumen:focus-visible {
+  outline: 2px solid var(--of-ac2);
+}
+.of-resumen header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.of-resumen header > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.of-resumen-cara {
+  flex: none;
+  width: 40px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
+}
+.of-resumen-estado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--of-mu);
+  font-size: 12px;
+}
+.of-resumen-estado i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.of-resumen-cerrar {
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--of-mu);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.of-resumen-cerrar:hover {
+  border-color: var(--of-bd);
+  color: var(--of-tx);
+}
+.of-resumen-cerrar:focus-visible {
+  outline: 2px solid #fff;
+}
+.of-resumen-aviso {
+  margin: 0 0 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  font-size: 12.5px;
+}
+.of-resumen dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.of-resumen dt {
+  color: var(--of-mu);
+}
+.of-resumen dd {
+  margin: 0;
+}
+.of-resumen-tiempo {
+  font-variant-numeric: tabular-nums;
+}
+.of-resumen h3 {
+  margin: 0 0 4px;
+  color: var(--of-ac2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.of-resumen ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.of-resumen li + li {
+  margin-top: 2px;
+}
+.of-resumen li:first-child {
+  color: var(--of-tx);
+  font-weight: 600;
+}
+.of-resumen li:not(:first-child) {
+  color: var(--of-mu);
+}
+.of-resumen-vacio {
+  margin: 0;
+  color: var(--of-mu);
+  font-size: 13px;
+}
+.of-resumen-detalles {
+  margin-top: 12px;
+}
+.of-resumen-detalles details {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.of-resumen-detalles summary {
+  cursor: pointer;
+  color: var(--of-ac2);
+}
+.of-resumen-detalles summary:focus-visible,
+.of-resumen-reintentar:focus-visible,
+.of-resumen-detalles a:focus-visible {
+  outline: 2px solid var(--of-ac2);
+}
+.of-resumen-detalles details p {
+  margin: 4px 0;
+  color: var(--of-mu);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.of-resumen-detalles a {
+  color: var(--of-ac2);
+}
+.of-resumen-lineas {
+  max-height: 160px;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+.of-resumen-lineas li:first-child {
+  font-weight: 400;
+  color: var(--of-mu);
+}
+.of-resumen-lineas time {
+  font-variant-numeric: tabular-nums;
+  color: var(--of-tx);
+}
+.of-resumen-reintentar {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.of-insignia text {
+  pointer-events: none;
+}
+.of-estado-error rect {
+  stroke-dasharray: 3 2;
+}
+.of-resumen footer {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(56, 189, 248, 0.15);
+  color: rgba(230, 240, 255, 0.4);
+  font-size: 11px;
+}
+@keyframes of-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 760px) {
+  /* En el móvil, el resumen sale como una hoja desde abajo. */
+  .of-resumen {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of-aviso,
+  .of-led,
+  .ofb-baliza {
+    animation: none;
+  }
+  .of-persona *,
+  .of-seleccion,
+  .of-resumen {
+    animation: none !important;
+  }
+  .of-asiento {
+    transition: none;
+  }
+  .of-suelo-sala {
+    transition: none;
+  }
+}
+
+/* Estudio de vídeo (piso 4) */
+.ev-grabando {
+  opacity: 0.28;
+}
+.ev-en-marcha .ev-grabando {
+  opacity: 1;
+}
+.of-plan .ev-aprobar {
+  pointer-events: all;
+  cursor: pointer;
+}
+.ev-aprobar rect {
+  fill: #0c1830;
+  stroke: #38bdf8;
+}
+.ev-aprobar text {
+  fill: #e6f0ff;
+}
+.ev-aprobar.ev-pendiente rect {
+  fill: #fbbf24;
+  stroke: #fbbf24;
+}
+.ev-aprobar.ev-pendiente text {
+  fill: #14100a;
+  font-weight: 700;
+}
+.ev-aprobar:focus-visible rect {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}

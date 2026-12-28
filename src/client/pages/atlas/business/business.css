@@ -1,0 +1,161 @@
+/* businessOS · segunda sección de Atlas. Misma piel que atlas.css (variables --r, --ac-rgb, --hi-rgb…), prefijo bos-.
+   --bp (0-1) es el progreso del paso de página; lo escribe usePaseBusiness sin pasar por React. */
+
+/* ───────── Escena ───────── */
+.bos-stage, .bos-canvas { position: absolute; inset: 0; }
+.bos-canvas canvas { outline: none; }
+.bos-fail { position: absolute; left: 38.5%; top: 50%; transform: translate(-50%, -50%); color: var(--mu); }
+.bos-vig {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 62% 78% at 38.5% 50%, transparent 52%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 24%, transparent 66%, rgba(0, 0, 0, 0.45));
+}
+.bos .at-scan { z-index: 60; }
+
+/* ───────── Barra superior (misma que Atlas, con la marca businessOS y el botón de volver) ───────── */
+.bos-top { z-index: 6; }
+.bos-brand b { font-weight: 300; font-size: calc(var(--r) * 2.6); letter-spacing: 0.06em; text-transform: none; }
+.bos-brand b span { font-weight: 600; color: var(--ac); letter-spacing: 0.1em; margin-left: 0.08em; }
+.bos-kick { margin-left: auto; font: 400 calc(var(--r) * 1.1) var(--at-mono); letter-spacing: 0.26em; text-transform: uppercase; color: var(--fa); white-space: nowrap; }
+.bos-when { width: calc(var(--r) * 44); }
+.bos-back {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--r) * 3.8);
+  height: calc(var(--r) * 3.8);
+  border: 1px solid var(--bd);
+  border-radius: 2px;
+  color: var(--hi);
+  background: rgba(var(--ac-rgb), 0.06);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.bos-back svg { width: calc(var(--r) * 1.9); height: calc(var(--r) * 1.9); transition: transform 0.2s; }
+.bos-back:hover, .bos-back:focus-visible { border-color: rgba(var(--ac-rgb), 0.6); background: rgba(var(--ac-rgb), 0.16); box-shadow: 0 0 calc(var(--r) * 2) rgba(var(--ac-rgb), 0.35); }
+.bos-back:hover svg { transform: translateX(calc(var(--r) * -0.3)); }
+.bos-back:active { transform: scale(0.94); }
+.bos-tip {
+  position: absolute;
+  top: calc(100% + var(--r) * 1);
+  right: 0;
+  padding: calc(var(--r) * 0.6) calc(var(--r) * 1);
+  border: 1px solid var(--bd);
+  background: var(--pn);
+  font: 400 calc(var(--r) * 1.15) var(--at-mono);
+  letter-spacing: 0.08em;
+  color: var(--tx);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(calc(var(--r) * -0.4));
+  transition: opacity 0.18s, transform 0.18s;
+  pointer-events: none;
+}
+.bos-back:hover .bos-tip, .bos-back:focus-visible .bos-tip { opacity: 1; transform: none; }
+.bos kbd { font: inherit; padding: 0 calc(var(--r) * 0.4); border: 1px solid var(--bd); border-radius: 2px; color: var(--hi); }
+
+/* ───────── Oficinas: etiqueta holográfica que sigue a su plataforma ───────── */
+.bos-oficinas { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.bos-of {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 1.4);
+  padding: calc(var(--r) * 1) calc(var(--r) * 1.8) calc(var(--r) * 1) calc(var(--r) * 1.1);
+  border: 1px solid var(--bd);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--ac-rgb), 0.14), rgba(var(--ac-rgb), 0.04)), color-mix(in srgb, var(--pn) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(var(--hi-rgb), 0.12), 0 0 calc(var(--r) * 3) rgba(var(--ac-rgb), 0.08);
+  text-align: left;
+  pointer-events: auto;
+  white-space: nowrap;
+  transition: border-color 0.25s, box-shadow 0.25s, opacity 0.4s, background-color 0.25s;
+}
+.bos-of::before, .bos-of::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--r) * 1.2);
+  height: calc(var(--r) * 1.2);
+  border: solid var(--ac);
+  filter: drop-shadow(0 0 calc(var(--r) * 0.5) rgba(var(--ac-rgb), 0.9));
+  transition: width 0.25s, height 0.25s;
+  pointer-events: none;
+}
+.bos-of::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+.bos-of::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+.bos-of:hover, .bos-of:focus-visible, .bos-of[aria-pressed='true'] { border-color: rgba(var(--ac-rgb), 0.6); box-shadow: inset 0 1px 0 rgba(var(--hi-rgb), 0.2), 0 0 calc(var(--r) * 4) rgba(var(--ac-rgb), 0.22); }
+.bos-of:hover::before, .bos-of:hover::after, .bos-of[aria-pressed='true']::before, .bos-of[aria-pressed='true']::after { width: calc(var(--r) * 2.6); height: calc(var(--r) * 2.6); }
+.bos-of[data-dim] { opacity: 0.4; }
+.bos-of-ln { position: absolute; right: 100%; top: 50%; width: calc(var(--r) * 3); height: 1px; background: linear-gradient(270deg, rgba(var(--ac-rgb), 0.8), transparent); pointer-events: none; }
+.bos-of-ln::before { content: ''; position: absolute; right: 0; top: calc(var(--r) * -0.3); width: calc(var(--r) * 0.6); height: calc(var(--r) * 0.6); border-radius: 50%; background: var(--hi); box-shadow: 0 0 calc(var(--r) * 1) var(--ac); }
+.bos-of-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--r) * 4);
+  height: calc(var(--r) * 4.4);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(180deg, rgba(var(--ac-rgb), 0.45), rgba(var(--ac-rgb), 0.12));
+  color: var(--hi);
+}
+.bos-of-ic svg { width: calc(var(--r) * 2); height: calc(var(--r) * 2); filter: drop-shadow(0 0 calc(var(--r) * 0.4) rgba(var(--ac-rgb), 0.9)); }
+.bos-of-tx { display: flex; flex-direction: column; gap: calc(var(--r) * 0.3); }
+.bos-of-tx b { font-weight: 500; font-size: calc(var(--r) * 1.9); letter-spacing: 0.01em; color: var(--tx); }
+.bos-of-tx > span { font: 400 calc(var(--r) * 1.15) var(--at-mono); letter-spacing: 0.06em; color: var(--mu); }
+.bos-of-tx em { font-style: normal; }
+.bos-of-tx em[data-on] { color: var(--ok); }
+.bos-of-tx i { font-style: normal; color: var(--warn); }
+.bos-of-n { display: flex; flex-direction: column; align-items: flex-start; padding-left: calc(var(--r) * 1.6); border-left: 1px solid var(--bd); }
+.bos-of-n b { font: 300 calc(var(--r) * 2.8) / 1 var(--at-mono); color: var(--hi); text-shadow: 0 0 calc(var(--r) * 1.4) rgba(var(--ac-rgb), 0.7); font-variant-numeric: tabular-nums; }
+.bos-of-n span { margin-top: calc(var(--r) * 0.3); font: 400 calc(var(--r) * 1) var(--at-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fa); }
+.bos-of-demo { position: absolute; right: calc(var(--r) * 1.2); top: calc(var(--r) * -1.1); padding: 0 calc(var(--r) * 0.6); background: var(--bg); font: 400 calc(var(--r) * 0.95) var(--at-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--warn); }
+
+/* Pista bajo el núcleo cuando hay zoom. */
+.bos-pista {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 0.9);
+  font: 400 calc(var(--r) * 1.15) var(--at-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mu);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.bos-pista i { width: calc(var(--r) * 0.7); height: calc(var(--r) * 0.7); border-radius: 50%; background: var(--ac); box-shadow: 0 0 calc(var(--r) * 1) var(--ac); animation: at-blink 1.6s ease-in-out infinite; }
+.bos[data-sel] .bos-pista { opacity: 1; transition-delay: 0.5s; }
+
+.bos-aviso { position: absolute; left: 38.5%; bottom: calc(var(--r) * 4); transform: translateX(-50%); z-index: 6; margin: 0; padding: calc(var(--r) * 0.8) calc(var(--r) * 1.6); border: 1px solid rgba(255, 200, 87, 0.4); background: var(--pn); font: 400 calc(var(--r) * 1.3) var(--at-mono); color: var(--warn); }
+.bos-fps { left: 38.5%; }
+
+/* ───────── Coreografía de llegada (se repite en cada entrada) ───────── */
+.bos:not([data-llegada]) .bos-top > *, .bos:not([data-llegada]) .bos-of { opacity: 0; }
+.bos[data-llegada] .bos-brand { animation: bos-sube 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+.bos[data-llegada] .bos-when { animation: bos-sube 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.bos[data-llegada] .bos-top .at-brand::after { transform-origin: left; animation: bos-linea 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.bos[data-llegada] .bos-top .at-when::after { transform-origin: right; animation: bos-linea 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+.bos[data-llegada] .bos-of { animation: bos-traza 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.45s both; }
+@keyframes bos-sube { from { opacity: 0; translate: 0 calc(var(--r) * -1.2); } to { opacity: 1; translate: 0 0; } }
+@keyframes bos-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* El recorte deja margen fuera de la caja para la línea guía y las esquinas de luz. */
+@keyframes bos-traza {
+  from { opacity: 0; clip-path: inset(calc(var(--r) * -2) 100% calc(var(--r) * -2) calc(var(--r) * -6)); }
+  40% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(calc(var(--r) * -2) calc(var(--r) * -2) calc(var(--r) * -2) calc(var(--r) * -6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bos[data-llegada] .bos-brand, .bos[data-llegada] .bos-when, .bos[data-llegada] .bos-top .at-brand::after, .bos[data-llegada] .bos-top .at-when::after, .bos[data-llegada] .bos-of { animation: none; }
+  .bos-pista i { animation: none; }
+}

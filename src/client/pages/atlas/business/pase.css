@@ -1,0 +1,124 @@
+/* businessOS · paso de página Atlas ⇄ businessOS. Va con Atlas (no con el módulo diferido): el asa y la transición
+   tienen que existir antes de cargar businessOS. --bp (0-1) lo escribe usePaseBusiness sin pasar por React. */
+
+/* ───────── Paso de página: Atlas se aleja hacia la derecha y al fondo; businessOS llega desde la izquierda ───────── */
+.atlas { --bp: 0; }
+.atlas:not([data-vista='atlas']) { perspective: 2200px; perspective-origin: 50% 50%; }
+.at-page { position: absolute; inset: 0; transform-origin: 20% 50%; }
+.atlas[data-vista='pase'] .at-page {
+  transform: translate3d(calc(var(--bp) * 34%), 0, calc(var(--bp) * -420px)) rotateY(calc(var(--bp) * -8deg));
+  opacity: calc(1 - var(--bp) * 0.7);
+  filter: blur(calc(var(--bp) * 4px)) brightness(calc(1 - var(--bp) * 0.3));
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+.atlas[data-vista='business'] .at-page { visibility: hidden; }
+
+.bos {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--bg);
+  visibility: hidden;
+  transform-origin: 80% 50%;
+}
+.atlas:not([data-vista='atlas']) .bos { visibility: visible; }
+.atlas[data-vista='pase'] .bos {
+  transform: translate3d(calc((var(--bp) - 1) * 44%), 0, calc((1 - var(--bp)) * -420px)) rotateY(calc((1 - var(--bp)) * 9deg));
+  opacity: min(1, calc(0.4 + var(--bp) * 1.2));
+  will-change: transform, opacity;
+}
+/* Filo de luz en el borde que avanza. */
+.bos::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(var(--r) * 0.2);
+  z-index: 70;
+  background: linear-gradient(180deg, transparent, rgba(var(--hi-rgb), 0.95) 30%, rgba(var(--hi-rgb), 0.95) 70%, transparent);
+  box-shadow: 0 0 calc(var(--r) * 3) rgba(var(--ac-rgb), 0.9), 0 0 calc(var(--r) * 12) rgba(var(--ac-rgb), 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+.atlas[data-vista='pase'] .bos::after { opacity: calc(1 - var(--bp)); }
+
+/* Haz de luz que sigue al dedo (o al deslizamiento con dos dedos). */
+.bos-haz {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--r) * 24);
+  margin-left: calc(var(--r) * -12);
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(var(--hi-rgb), 0.95) calc(50% - 1px), rgba(var(--hi-rgb), 0.95) calc(50% + 1px), transparent calc(50% + 1px)),
+    radial-gradient(ellipse 50% 42% at 50% 50%, rgba(var(--ac-rgb), 0.28), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.bos-haz[data-on] { opacity: 1; }
+
+/* Asa de entrada en el borde izquierdo de Atlas. */
+.bos-asa {
+  position: absolute;
+  left: 0;
+  top: calc(var(--r) * 8);
+  bottom: calc(var(--r) * 8);
+  width: calc(var(--r) * 2.8);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+}
+.bos-asa::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--r) * 0.9);
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(var(--ac-rgb), 0.6), transparent);
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+.bos-asa:hover::before, .bos-asa:focus-visible::before { opacity: 1; }
+.bos-asa > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 0.8);
+  padding: calc(var(--r) * 1.4) calc(var(--r) * 0.5);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 400 calc(var(--r) * 1.05) var(--at-mono);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--mu);
+  border: 1px solid transparent;
+  border-left: 0;
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s, padding 0.25s;
+}
+.bos-asa > span svg { width: calc(var(--r) * 1.4); height: calc(var(--r) * 1.4); transform: rotate(180deg); color: var(--ac); }
+.bos-asa:hover > span, .bos-asa:focus-visible > span {
+  color: var(--hi);
+  background: rgba(var(--ac-rgb), 0.1);
+  border-color: var(--bd);
+  padding-block: calc(var(--r) * 2);
+}
+.atlas:not([data-vista='atlas']) .bos-asa { visibility: hidden; }
+.atlas[data-arrastre], .atlas[data-arrastre] * { cursor: grabbing !important; user-select: none; }
+
+/* Asa de salida en el borde derecho de businessOS. */
+.bos-asa-salir { position: absolute; right: 0; top: calc(var(--r) * 8); bottom: calc(var(--r) * 8); width: calc(var(--r) * 1.8); z-index: 30; cursor: grab; touch-action: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas[data-vista='pase'] .at-page { filter: none; }
+}

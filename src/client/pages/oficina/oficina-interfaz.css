@@ -1,0 +1,664 @@
+/* Oficina · parte 5: cabecera con botones, chat del piso, barra de progreso, paneles y pestañas del móvil.
+   Se carga después de oficina.css. */
+
+.of-cab-botones {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.of-ejemplo + .of-cab-botones {
+  margin-left: 0;
+}
+.of-cab-botones button,
+.of-pestanas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border: 1px solid var(--of-bd);
+  border-radius: 999px;
+  background: rgba(11, 22, 42, 0.7);
+  color: var(--of-tx);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.of-cab-botones button:hover,
+.of-pestanas button:hover {
+  border-color: var(--of-ac2);
+}
+.of-cab-botones button[aria-pressed='true'],
+.of-pestanas button[aria-selected='true'] {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--of-ac2);
+}
+.of-cab-botones button:focus-visible,
+.of-pestanas button:focus-visible,
+.of-chat button:focus-visible,
+.of-chat textarea:focus-visible,
+.of-panel button:focus-visible,
+.of-panel a:focus-visible {
+  outline: 2px solid var(--of-ac2);
+  outline-offset: 2px;
+}
+.of-pestanas {
+  display: none;
+}
+.of-pestana-aviso {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #f87171;
+  color: #1a0b0b;
+  font-size: 11px;
+}
+
+/* Salas con panel: se nota que se pueden pulsar. */
+.of-sala.pulsable {
+  cursor: pointer;
+}
+.of-sala.pulsable .of-suelo-sala:hover,
+.of-sala.pulsable .of-suelo-sala:focus-visible {
+  fill: rgba(56, 189, 248, 0.16);
+  outline: none;
+}
+
+/* ── Chat del piso ─────────────────────────────────────── */
+.of-derecha {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px 10px 10px;
+  border-left: 1px solid rgba(56, 189, 248, 0.2);
+}
+.of-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--of-bd);
+  border-radius: 12px;
+  background: rgba(11, 22, 42, 0.55);
+}
+.of-chat-cab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--of-mu);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.of-chat-cab b {
+  font-weight: 600;
+  color: var(--of-ac2);
+}
+.of-chat-modo {
+  padding: 0 8px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.of-chat-modo.completo {
+  border-color: rgba(94, 234, 212, 0.7);
+  color: #5eead4;
+}
+.of-chat-botones {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.of-chat-botones button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--of-bd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--of-tx);
+  cursor: pointer;
+}
+.of-chat-msgs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+.of-chat-msgs > :first-child {
+  margin-top: auto;
+}
+.of-chat-vacio {
+  margin: 0;
+  color: var(--of-mu);
+  font-size: 13px;
+}
+.of-msg {
+  max-width: 92%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.of-msg.yo {
+  align-self: flex-end;
+  background: rgba(56, 189, 248, 0.2);
+}
+.of-msg.claude {
+  align-self: flex-start;
+  background: rgba(230, 240, 255, 0.07);
+}
+.of-msg.herramienta,
+.of-msg.pensando {
+  align-self: flex-start;
+  padding: 0 2px;
+  color: var(--of-mu);
+  font-size: 12px;
+}
+.of-msg.error {
+  align-self: stretch;
+  max-width: none;
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+}
+.of-permiso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.25);
+}
+.of-permiso-titulo {
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.of-permiso-botones {
+  display: flex;
+  gap: 8px;
+}
+.of-permiso-botones button {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--of-bd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--of-tx);
+  font: inherit;
+  cursor: pointer;
+}
+.of-permiso-botones button.ok {
+  border-color: #5eead4;
+  background: rgba(94, 234, 212, 0.18);
+}
+.of-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+}
+.of-chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--of-bd);
+  border-radius: 10px;
+  background: rgba(6, 14, 30, 0.8);
+  color: var(--of-tx);
+  font: inherit;
+  resize: vertical;
+}
+.of-chat-form textarea:disabled {
+  opacity: 0.6;
+}
+.of-chat-form button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--of-ac);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.2);
+  color: var(--of-tx);
+  cursor: pointer;
+}
+.of-chat-form button:disabled {
+  border-color: rgba(56, 189, 248, 0.3);
+  background: transparent;
+  color: var(--of-mu);
+  cursor: default;
+}
+.of-chat-form {
+  flex-wrap: wrap;
+}
+/* «Encargar al equipo»: debajo de la caja, a todo lo ancho. */
+.of-chat-form .of-chat-encargar {
+  display: flex;
+  flex-basis: 100%;
+  gap: 6px;
+  justify-content: center;
+  width: auto;
+  height: 34px;
+  border-color: rgba(94, 234, 212, 0.7);
+  background: rgba(94, 234, 212, 0.14);
+  font: inherit;
+  font-size: 13px;
+}
+.of-chat-largo {
+  flex-basis: 100%;
+  color: var(--of-mu);
+  font-size: 11px;
+}
+.of-chat-modo.coordinador {
+  border-color: rgba(250, 204, 21, 0.7);
+  color: #facc15;
+}
+.of-chat-nivel {
+  border: 1px solid var(--of-bd);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 2px 4px;
+  font: inherit;
+  font-size: 11px;
+}
+.of-chat-nivel option {
+  color: #111;
+}
+.of-chat-nivel.medio {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+.of-chat-nivel.todo {
+  border-color: #facc15;
+  color: #facc15;
+}
+.of-reanudar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--of-mu);
+}
+.of-reanudar span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.of-reanudar button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--of-bd);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 3px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.of-permiso-resumen {
+  overflow-wrap: anywhere;
+}
+
+/* ── Barra gruesa de abajo ─────────────────────────────── */
+.of-barra {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-top: 1px solid var(--of-bd);
+  background: rgba(6, 14, 30, 0.9);
+}
+.of-barra-relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.38), rgba(125, 211, 252, 0.55));
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  transition: width 0.6s ease;
+}
+.of-barra.ayuda .of-barra-relleno {
+  background: linear-gradient(90deg, rgba(248, 113, 113, 0.4), rgba(252, 165, 165, 0.55));
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
+}
+.of-barra-texto {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  padding: 0 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.of-barra-texto strong {
+  color: var(--of-ac2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.of-barra-fase {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--of-mu);
+}
+.of-barra-pct {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ── Paneles: centro de control y archivador ───────────── */
+.of-panel {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 60px);
+  border: 1px solid var(--of-bd);
+  border-radius: 12px;
+  background: rgba(8, 16, 34, 0.95);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  animation: of-aparece 0.18s ease-out;
+}
+.of-panel:focus {
+  outline: none;
+}
+.of-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.of-panel-cerrar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--of-bd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--of-tx);
+  cursor: pointer;
+}
+.of-panel-cuerpo {
+  min-height: 0;
+  padding: 6px 14px 12px;
+  overflow-y: auto;
+}
+.of-panel-vacio {
+  margin: 6px 0;
+  color: var(--of-mu);
+  font-size: 13px;
+}
+.of-control-piso h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.of-control-cuenta {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--of-mu);
+  font-size: 12px;
+  font-weight: 400;
+}
+.of-control-cuenta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.of-control-cuenta i,
+.of-control-piso li i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.of-control-piso ul,
+.of-archivo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.of-control-piso li button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(230, 240, 255, 0.04);
+  color: var(--of-tx);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.of-control-piso li button:hover {
+  border-color: var(--of-bd);
+}
+.of-control-nombre {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 46%;
+}
+.of-control-nombre small,
+.of-control-act {
+  color: var(--of-mu);
+  font-size: 12px;
+}
+.of-control-act {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Avance estimado de cada agente: barrita fina y el número. */
+.of-control-pct {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--of-bd);
+  border-radius: 999px;
+  font-size: 11px;
+}
+.of-control-pct-barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(56, 189, 248, 0.35);
+}
+.of-control-pct b {
+  position: relative;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.of-archivo li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(230, 240, 255, 0.04);
+}
+.of-archivo li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.of-archivo time,
+.of-archivo-ganadora {
+  color: var(--of-mu);
+  font-size: 12px;
+}
+.of-archivo-botones {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.of-archivo-botones a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--of-bd);
+  border-radius: 999px;
+  color: var(--of-tx);
+  font-size: 12px;
+  text-decoration: none;
+}
+.of-archivo-botones a:hover {
+  border-color: var(--of-ac2);
+}
+
+/* Pantallas medianas: columnas más estrechas y botones solo con icono. */
+@media (max-width: 1100px) {
+  .oficina {
+    grid-template-columns: minmax(150px, 16%) minmax(0, 1fr) minmax(260px, 30%);
+  }
+  .of-cab-botones button span {
+    display: none;
+  }
+}
+
+/* Móvil: la planta y el chat se alternan con dos pestañas; la barra sigue abajo. */
+@media (max-width: 760px) {
+  .oficina {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .of-pestanas {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .of-pestanas button {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .of-derecha {
+    display: none;
+    grid-row: 2 / 4;
+    padding: 8px;
+    border-left: 0;
+  }
+  .oficina.vista-chat .of-derecha {
+    display: flex;
+  }
+  .oficina.vista-chat .of-lateral,
+  .oficina.vista-chat .of-centro {
+    display: none;
+  }
+  .of-panel {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 75%;
+  }
+  .of-barra {
+    height: 38px;
+  }
+  .of-barra-texto {
+    gap: 10px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .of-barra-texto > span:not(.of-barra-pct):not(.of-barra-fase) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of-panel {
+    animation: none;
+  }
+  .of-barra-relleno {
+    transition: none;
+  }
+}
+
+/* Parte 6: volver a Atlas (en el escritorio cierra la ventana de la oficina). */
+.of-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border: 1px solid var(--of-bd);
+  border-radius: 999px;
+  background: rgba(11, 22, 42, 0.7);
+  color: var(--of-tx);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.of-volver:hover {
+  border-color: var(--of-ac2);
+}
+.of-volver:focus-visible {
+  outline: 2px solid var(--of-ac2);
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  .of-volver span {
+    display: none;
+  }
+}
+
+/* Barra de tokens del plan (componente compartido con Terminales): siempre visible en la cabecera. */
+.of-tokens { --bt-ok: #34d399; --bt-warn: #fbbf24; --bt-err: #f87171; --bt-track: var(--of-bd); color: var(--of-mu); margin-left: auto; min-width: 0; }
+.of-tokens strong { color: var(--of-tx); }
+.of-tokens + .of-cab-botones { margin-left: 0; }
+
+/* El texto con formato no necesita conservar saltos; el código largo se parte en vez de salirse. */
+.of-msg.claude, .of-msg.error { white-space: normal; }
+.of-msg pre, .of-msg code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.of-chat-cab { flex-wrap: wrap; row-gap: 4px; }

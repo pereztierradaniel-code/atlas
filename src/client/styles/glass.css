@@ -1,0 +1,224 @@
+/* Piel de cristal: Personal OS dentro de Atlas (iframe con ?embed=atlas, ver lib/embed.ts).
+   El fondo es transparente: el cristal esmerilado y el desenfoque los pone la capa de Atlas que hay detrás,
+   así que aquí solo hay capas blancas translúcidas, filos de luz y acentos del tema de Atlas.
+   Abierto desde Google no se aplica nada de esto. */
+
+html[data-skin='glass'] {
+  color-scheme: dark; /* igual que la página de Atlas: si no coincide, Chromium pinta el iframe opaco */
+
+  /* Acento según el tema de Atlas (sobrescrito abajo por tema) */
+  --g-ac: 46 155 255;
+  --g-hi: 190 226 255;
+  --g-alt: 201 184 255;
+
+  /* Superficies: cristal blanco a distintas opacidades, nunca un color propio */
+  --bg-0: transparent;
+  --bg-1: rgb(255 255 255 / 0.035);
+  --surface: rgb(255 255 255 / 0.05);
+  --surface-2: rgb(255 255 255 / 0.075);
+  --surface-3: rgb(255 255 255 / 0.11);
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.2);
+
+  --text: #f5f7fb;
+  --text-2: rgb(236 241 250 / 0.68);
+  --text-3: rgb(236 241 250 / 0.52);
+
+  --blue: rgb(var(--g-hi));
+  --violet: rgb(var(--g-alt));
+  --cyan: rgb(var(--g-ac));
+  --green: #8ff0c8;
+  --orange: #ffd29a;
+  --red: #ff9aa8;
+  --blue-soft: rgb(var(--g-hi) / 0.12);
+  --violet-soft: rgb(var(--g-alt) / 0.12);
+  --cyan-soft: rgb(var(--g-ac) / 0.14);
+  --green-soft: rgb(143 240 200 / 0.12);
+  --orange-soft: rgb(255 210 154 / 0.12);
+  --red-soft: rgb(255 154 168 / 0.13);
+
+  /* Gráficas: luz del tema, blanco y un tono hermano; rejilla y ejes casi invisibles */
+  --series-1: rgb(var(--g-hi));
+  --series-2: rgb(255 255 255 / 0.82);
+  --series-3: rgb(var(--g-ac));
+  --series-4: rgb(var(--g-alt));
+  --chart-grid: rgb(255 255 255 / 0.07);
+  --chart-axis: rgb(236 241 250 / 0.42);
+
+  --gradient-brand: linear-gradient(135deg, #ffffff 0%, rgb(var(--g-hi)) 55%, rgb(var(--g-ac)) 100%);
+  --gradient-subtle: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02) 60%, transparent);
+
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 0 0 1px rgb(255 255 255 / 0.02) inset, 0 22px 44px -30px rgb(0 0 0 / 0.65);
+  --shadow-pop: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  --glow-blue: 0 0 0 1px rgb(var(--g-hi) / 0.35), 0 10px 30px -12px rgb(var(--g-ac) / 0.45);
+  --focus-ring: 0 0 0 2px rgb(var(--g-hi) / 0.75);
+
+  --r-lg: 16px;
+  --r-xl: 22px;
+  background: transparent;
+}
+html[data-skin='glass'][data-tema='verde'] { --g-ac: 45 252 142; --g-hi: 196 255 224; --g-alt: 232 247 160; }
+html[data-skin='glass'][data-tema='rojo'] { --g-ac: 255 51 71; --g-hi: 255 190 197; --g-alt: 255 201 138; }
+
+/* ── Lienzo ── */
+html[data-skin='glass'] body { background: transparent; }
+html[data-skin='glass'] body::before { display: none; }
+html[data-skin='glass'] ::selection { background: rgb(var(--g-hi) / 0.3); }
+html[data-skin='glass'] * { scrollbar-color: rgb(255 255 255 / 0.18) transparent; scrollbar-width: thin; }
+html[data-skin='glass'] .mobile-nav,
+html[data-skin='glass'] .skip-link { display: none; }
+
+/* ── Barra lateral: una lámina de cristal más densa con su filo de luz a la derecha ── */
+html[data-skin='glass'] .sidebar {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 70%);
+  border-right: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.04);
+}
+html[data-skin='glass'] .brand-mark {
+  color: #0b0d12;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35) inset, 0 8px 24px -8px rgb(var(--g-ac) / 0.7);
+}
+html[data-skin='glass'] .brand-name small { color: var(--text-3); letter-spacing: 0.04em; }
+html[data-skin='glass'] .nav-link { border-radius: 12px; color: var(--text-2); }
+html[data-skin='glass'] .nav-link:hover { background: rgb(255 255 255 / 0.06); color: var(--text); }
+html[data-skin='glass'] .nav-link[aria-current='page'] {
+  color: #fff;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+html[data-skin='glass'] .nav-link[aria-current='page']::before {
+  background: rgb(var(--g-hi));
+  box-shadow: 0 0 12px rgb(var(--g-ac) / 0.9);
+}
+html[data-skin='glass'] .nav-link[aria-current='page'] svg { color: rgb(var(--g-hi)); filter: drop-shadow(0 0 6px rgb(var(--g-ac) / 0.6)); }
+html[data-skin='glass'] .sidebar-btn:hover { background: rgb(255 255 255 / 0.06); }
+
+/* ── Cabecera: sin fondo propio, solo una línea de luz que se desvanece ── */
+html[data-skin='glass'] .header {
+  /* Fija arriba: esmerilado propio para que lo que pasa por debajo al bajar no se lea a través */
+  background: linear-gradient(180deg, rgb(28 31 38 / 0.9), rgb(22 25 31 / 0.84));
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 0;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.07), 0 12px 24px -18px rgb(0 0 0 / 0.6);
+}
+
+/* ── Tarjetas: cristal con filo superior iluminado, brillo en la esquina y relieve al pasar el ratón ── */
+html[data-skin='glass'] .card {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.07), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.028));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: var(--shadow-2);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+html[data-skin='glass'] .card::before {
+  /* filo de luz en el borde superior, más intenso en el centro */
+  content: '';
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  pointer-events: none;
+}
+html[data-skin='glass'] .card:hover {
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.16) inset, 0 26px 50px -30px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(var(--g-hi) / 0.06);
+}
+html[data-skin='glass'] .card[data-accent='true'] {
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgb(var(--g-ac) / 0.14), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+}
+html[data-skin='glass'] .card-icon {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+html[data-skin='glass'] .section-title::after { background: linear-gradient(90deg, rgb(255 255 255 / 0.14), transparent); }
+
+/* ── Controles ── */
+html[data-skin='glass'] .btn {
+  background: rgb(255 255 255 / 0.07);
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+html[data-skin='glass'] .btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.2); }
+html[data-skin='glass'] .btn[data-variant='primary'] {
+  color: #0b0d12;
+  background: linear-gradient(180deg, #ffffff, rgb(var(--g-hi)));
+  border-color: transparent;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 10px 26px -12px rgb(var(--g-ac) / 0.8);
+}
+html[data-skin='glass'] .btn[data-variant='primary']:hover:not(:disabled) { background: linear-gradient(180deg, #ffffff, rgb(var(--g-hi) / 0.85)); }
+html[data-skin='glass'] .btn[data-variant='ghost'] { background: transparent; box-shadow: none; border-color: transparent; }
+html[data-skin='glass'] .btn[data-variant='ghost']:hover:not(:disabled) { background: rgb(255 255 255 / 0.07); }
+html[data-skin='glass'] .input,
+html[data-skin='glass'] .select,
+html[data-skin='glass'] .textarea {
+  background: rgb(0 0 0 / 0.18);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+}
+html[data-skin='glass'] .input:focus,
+html[data-skin='glass'] .select:focus,
+html[data-skin='glass'] .textarea:focus { border-color: rgb(var(--g-hi) / 0.6); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 3px rgb(var(--g-ac) / 0.18); }
+html[data-skin='glass'] option { background: #15181f; color: var(--text); }
+html[data-skin='glass'] .tabs,
+html[data-skin='glass'] .segmented { background: rgb(0 0 0 / 0.16); border-color: rgb(255 255 255 / 0.07); }
+html[data-skin='glass'] .tab[aria-selected='true'],
+html[data-skin='glass'] .segmented button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+html[data-skin='glass'] .badge { background: rgb(255 255 255 / 0.07); border-color: rgb(255 255 255 / 0.12); }
+html[data-skin='glass'] .badge[data-tone='blue'] { border-color: rgb(var(--g-hi) / 0.3); }
+html[data-skin='glass'] .badge[data-tone='violet'] { border-color: rgb(var(--g-alt) / 0.3); }
+html[data-skin='glass'] .badge[data-tone='cyan'] { border-color: rgb(var(--g-ac) / 0.35); }
+html[data-skin='glass'] .progress { background: rgb(255 255 255 / 0.08); }
+html[data-skin='glass'] .check[aria-checked='true'] { box-shadow: 0 0 10px rgb(143 240 200 / 0.5); }
+
+/* ── Tablas, calendario y gráficas ── */
+html[data-skin='glass'] .table th { background: rgb(255 255 255 / 0.04); }
+html[data-skin='glass'] .cal-cell { background: rgb(255 255 255 / 0.03); }
+html[data-skin='glass'] .cal-cell[data-selected='true'] { background: rgb(var(--g-hi) / 0.12); box-shadow: inset 0 0 0 1px rgb(var(--g-hi) / 0.3); }
+html[data-skin='glass'] .cal-cell[data-today='true'] .cal-daynum { color: #0b0d12; background: rgb(var(--g-hi)); box-shadow: 0 0 12px rgb(var(--g-ac) / 0.7); }
+html[data-skin='glass'] .cal-chip[data-kind='event'] { color: #fff; }
+html[data-skin='glass'] .cal-chip[data-kind='task'] { color: #fff; }
+html[data-skin='glass'] .timeline-body { background: rgb(255 255 255 / 0.03); }
+html[data-skin='glass'] .chart-tooltip,
+html[data-skin='glass'] .toast {
+  background: rgb(22 25 32 / 0.72);
+  border-color: rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, var(--shadow-pop);
+}
+/* Las líneas de las gráficas brillan un poco, como el resto de luces de Atlas */
+/* Un solo filtro por línea (no por barra): brillo sin coste al desplazar */
+html[data-skin='glass'] .recharts-line-curve,
+html[data-skin='glass'] .recharts-area-curve { filter: drop-shadow(0 0 4px rgb(var(--g-ac) / 0.45)); }
+html[data-skin='glass'] .recharts-area-area { opacity: 0.55; }
+html[data-skin='glass'] .recharts-cartesian-grid line { stroke: var(--chart-grid); }
+
+/* ── Ventanas internas (ajustes, formularios) y bloc de notas: cristal más opaco para leer bien ── */
+html[data-skin='glass'] .modal {
+  background: linear-gradient(180deg, rgb(30 33 41 / 0.86), rgb(20 22 28 / 0.9));
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(30px) saturate(150%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, var(--shadow-pop);
+}
+html[data-skin='glass'] .modal::backdrop { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(6px); }
+html[data-skin='glass'] .notes-panel {
+  background: linear-gradient(180deg, rgb(30 33 41 / 0.8), rgb(20 22 28 / 0.86));
+  border-color: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+html[data-skin='glass'] .notes-fab {
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 12px 30px -12px rgb(0 0 0 / 0.6);
+}
+html[data-skin='glass'] .skeleton { background: linear-gradient(90deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04)); background-size: 200% 100%; }
+html[data-skin='glass'] .projects-archived { border-top-color: rgb(255 255 255 / 0.08); }
+html[data-skin='glass'] .list-item { border-top-color: rgb(255 255 255 / 0.07); }

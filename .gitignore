@@ -1,0 +1,25 @@
+node_modules/
+dist/
+data/*.db
+data/*.db-*
+# archivos temporales de la sincronizacion con Google (datos personales)
+data/sync/
+# copias de seguridad y registros del servidor (datos personales)
+data/backups/
+data/logs/
+# actividad de la arana del Cerebro (rutas de notas que lee o escribe Claude) y sus temporales
+data/vault-activity.jsonl*
+# extractos bancarios para importar y base apartada al restaurar (datos personales)
+data/import/
+data/antes-de-restaurar-*/
+.env
+.env.local
+*.log
+
+# graphify (mapa del codigo, se regenera)
+graphify-out/
+
+# motores y modelos de voz de Atlas (descargas grandes)
+data/voice/
+
+node_modules

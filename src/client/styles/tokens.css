@@ -1,0 +1,141 @@
+/* Tokens de diseño centralizados de Personal OS.
+   Cualquier color, radio, espaciado, sombra o duración se toma de aquí. */
+
+:root {
+  color-scheme: dark;
+
+  /* Rediseño 2026-12, tokens A (DISENO §2). Los componentes usan estos nombres. */
+  --bg: #01040f;
+  --tx: #eef3ff;
+  --tx2: #b6c4e5;
+  --tx3: #aab8dc;
+  --bd: rgb(134 168 255 / 0.13);
+  --bd2: rgb(150 182 255 / 0.24);
+  --card: linear-gradient(160deg, rgb(36 66 156 / 0.24), rgb(12 26 70 / 0.34) 55%, rgb(8 18 50 / 0.42));
+  --filo: inset 0 1px 0 rgb(190 210 255 / 0.09);
+  --ctl: rgb(120 156 255 / 0.09);
+  --ctl2: rgb(120 156 255 / 0.18);
+  --hueco: rgb(1 6 26 / 0.42);
+  --ac: #3868e4;
+  --ac-tx: #9dbdff;
+  --foco: #9dbdff;
+  --pri: linear-gradient(180deg, #4a74f5, #2f57de);
+  --prib: rgb(170 195 255 / 0.4);
+  --prish: 0 10px 26px -10px rgb(60 108 255 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  --on: #fff;
+  --n0: #111d44;
+  --n1: #1b3884;
+  --n2: #2650bd;
+  --n3: #3868e4;
+  --n4: #77a3ff;
+  --n5: #bdd3ff;
+  --ev: #5b96ff;
+  --ta: #f0a24a;
+  --ok: #5fe0ae;
+  --mal: #ff9d8f;
+  --r: 22px;
+  --rc: 13px;
+  --rcel: 9px;
+  --lead: cubic-bezier(0.22, 0.9, 0.25, 1);
+  --trail: cubic-bezier(0.3, 0.8, 0.2, 1);
+  --suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Superficies (nombres de siempre, ahora con los valores del rediseño) */
+  --bg-0: var(--bg);
+  --bg-1: rgb(1 6 26 / 0.42);
+  --surface: rgb(14 30 84 / 0.34);
+  --surface-2: rgb(52 92 220 / 0.18);
+  --surface-3: rgb(52 92 220 / 0.28);
+  --border: var(--bd);
+  --border-strong: var(--bd2);
+
+  /* Texto */
+  --text: var(--tx);
+  --text-2: var(--tx2);
+  --text-3: var(--tx3);
+
+  /* Acentos de interfaz (semántica fija) */
+  --blue: #77a3ff;     /* navegación, información, actividad */
+  --violet: #8fb0ff;   /* proyectos, productividad, objetivos (sin morado: DISENO §1) */
+  --cyan: #54d9f5;     /* nutrición, métricas */
+  --green: #4de1a8;    /* éxito */
+  --orange: #ffb86b;   /* advertencia */
+  --red: #ff6b81;      /* error, alerta */
+
+  --blue-soft: rgb(101 167 255 / 0.14);
+  --violet-soft: rgb(143 176 255 / 0.14);
+  --cyan-soft: rgb(84 217 245 / 0.13);
+  --green-soft: rgb(77 225 168 / 0.13);
+  --orange-soft: rgb(255 184 107 / 0.14);
+  --red-soft: rgb(255 107 129 / 0.14);
+
+  /* Series de gráficos (DISENO §2): validadas sobre #0B1430, siempre con etiqueta */
+  --series-1: #3d7bff;
+  --series-2: #16a37f;
+  --series-3: #c9822b;
+  --series-4: #b65fc4;
+  --chart-grid: rgb(134 168 255 / 0.12);
+  --chart-axis: var(--tx3);
+
+  --gradient-brand: linear-gradient(180deg, #4a74f5, #2f57de);
+  --gradient-subtle: linear-gradient(160deg, rgb(52 92 220 / 0.16), rgb(14 30 84 / 0.08) 60%, transparent);
+
+  /* Tipografía */
+  --font-sans: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SF Mono', Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+
+  /* Espaciado (escala de 4 px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radios */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 13px;
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  /* Sombras */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 8px 24px -12px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  --glow-blue: 0 0 0 1px rgb(101 167 255 / 0.35), 0 8px 28px -10px rgb(101 167 255 / 0.45);
+
+  /* Movimiento */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 76px;
+  --header-h: 72px;
+  --mobile-nav-h: 64px;
+  --content-max: 1440px;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--foco);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}
