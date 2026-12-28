@@ -2,7 +2,7 @@
 
 [English](#en) | [Español](#es)
 
-![Atlas main screen, with its 3D brain](docs/img/atlas.jpg)
+![Atlas switching on: the 3D brain lights up, turns red when a terminal fails and goes back to blue](docs/img/atlas.webp)
 
 <a id="en"></a>
 
@@ -41,6 +41,14 @@ It started as Personal OS, a dashboard for news, health and money. Atlas grew ar
 
 ![Terminals](docs/img/terminales.jpg)
 
+**Personal OS on the phone:** home, calories and the muscles trained this week.
+
+![Personal OS on the phone](docs/img/movil.jpg)
+
+**The second brain.** Each project is a nebula, and the spider walks to the note Claude is reading.
+
+![The spider walking over the second brain](docs/img/arana.webp)
+
 ### What I've built with it
 
 - **Automated video production.** The studio floor shows a pipeline that looks for trends, writes scripts, renders vertical videos in 3D, adds sound and schedules them. I approve the videos before they go out.
@@ -51,8 +59,7 @@ It started as Personal OS, a dashboard for news, health and money. Atlas grew ar
 
 | | |
 |---|---|
-| ![Finances inside Atlas](docs/img/finanzas-en-atlas.jpg) | ![Second brain](docs/img/cerebro.jpg) |
-| ![Research floor](docs/img/oficina.jpg) | ![Home](docs/img/inicio.jpg) |
+| ![Home](docs/img/inicio.jpg) | ![Finances inside Atlas](docs/img/finanzas-en-atlas.jpg) |
 
 ### How it was made
 
