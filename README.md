@@ -51,11 +51,11 @@ It started as Personal OS, a dashboard for news, health and money. Atlas grew ar
 
 ### What I've built with it
 
-- **Automated video production.** The studio floor shows a pipeline that looks for trends, writes scripts, renders vertical videos in 3D, adds sound and schedules them. I approve the videos before they go out.
+- The studio floor runs my **automated video production**. It looks for trends, writes the scripts, renders vertical videos in 3D, adds the sound and schedules them. I approve them before they go out.
 - **Most of my other projects** came out of the Terminals app. One example is a paint tester for my parents: you take a photo of a room, the AI finds the walls and you try colours on them.
-- **My second brain.** Claude Code and Codex read and write the same notes, so each project keeps its status, its decisions and the mistakes not to repeat.
-- **A Telegram bot** that lets me follow the agents from my phone and approve or deny what they ask for.
-- **My own mods and skills for Claude Code**, in [claude-code-mods](https://github.com/pereztierradaniel-code/claude-code-mods) and [web-peluqueria-skill](https://github.com/pereztierradaniel-code/web-peluqueria-skill).
+- Claude Code and Codex read and write the same notes, my **second brain**. Each project keeps its status, its decisions and the mistakes I don't want to repeat.
+- With a **Telegram bot** I follow the agents from my phone and approve or deny what they ask for.
+- I also made my own **mods and skills for Claude Code**: [claude-code-mods](https://github.com/pereztierradaniel-code/claude-code-mods) and [web-peluqueria-skill](https://github.com/pereztierradaniel-code/web-peluqueria-skill).
 
 | | |
 |---|---|
@@ -63,7 +63,7 @@ It started as Personal OS, a dashboard for news, health and money. Atlas grew ar
 
 ### How it was made
 
-I decide what it has to do and how it should look, and I test it by using it every day. Claude Code writes most of the code under my direction.
+I decide what it has to do and how it should look, Claude Code writes most of the code, and I test it by using it every day.
 
 - **Stack:** React 19, TypeScript, Vite, Hono, SQLite (`node:sqlite`), Three.js, Electron, Vitest
 - **Tests:** 1,940 automated tests in 132 files
@@ -108,15 +108,15 @@ Las fotos de cada parte están [más arriba](#en).
 
 ### Qué he creado con él
 
-- **Producción de vídeos automatizada.** La planta del estudio enseña un proceso que busca tendencias, escribe guiones, genera vídeos verticales en 3D, les pone sonido y los programa. Yo apruebo los vídeos antes de que salgan.
+- La planta del estudio lleva mi **producción de vídeos automatizada**. Busca tendencias, escribe los guiones, genera vídeos verticales en 3D, les pone sonido y los programa. Yo los apruebo antes de que salgan.
 - **La mayoría de mis otros proyectos** han salido de la app Terminales. Un ejemplo es un probador de pintura para mis padres: haces una foto de la habitación, la IA encuentra las paredes y pruebas colores.
-- **Mi segundo cerebro.** Claude Code y Codex leen y escriben las mismas notas, así que cada proyecto guarda su estado, sus decisiones y los fallos que no hay que repetir.
-- **Un bot de Telegram** para seguir a los agentes desde el móvil y aprobar o rechazar lo que piden.
-- **Mis propios mods y skills para Claude Code**, en [claude-code-mods](https://github.com/pereztierradaniel-code/claude-code-mods) y [web-peluqueria-skill](https://github.com/pereztierradaniel-code/web-peluqueria-skill).
+- Claude Code y Codex leen y escriben las mismas notas, mi **segundo cerebro**. Cada proyecto guarda su estado, sus decisiones y los fallos que no quiero repetir.
+- Con un **bot de Telegram** sigo a los agentes desde el móvil y apruebo o rechazo lo que piden.
+- También hice mis propios **mods y skills para Claude Code**: [claude-code-mods](https://github.com/pereztierradaniel-code/claude-code-mods) y [web-peluqueria-skill](https://github.com/pereztierradaniel-code/web-peluqueria-skill).
 
 ### Cómo está hecho
 
-Yo decido qué tiene que hacer y cómo se ve, y lo pruebo usándolo a diario. Claude Code escribe la mayor parte del código bajo mi dirección.
+Yo decido qué tiene que hacer y cómo se ve, Claude Code escribe la mayor parte del código y yo lo pruebo usándolo a diario.
 
 - **Tecnologías:** React 19, TypeScript, Vite, Hono, SQLite (`node:sqlite`), Three.js, Electron, Vitest
 - **Pruebas:** 1.940 pruebas automáticas en 132 archivos
