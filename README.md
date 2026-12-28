@@ -1,27 +1,43 @@
-# Personal OS
+# Atlas
 
 [English](#en) | [Español](#es)
 
-![The video studio floor in the Office](docs/img/estudio.jpg)
+![Atlas main screen, with its 3D brain](docs/img/atlas.jpg)
 
 <a id="en"></a>
 
 ## English
 
-Personal OS is the app I use every day to run my life and my projects. It started as a dashboard for news, health and money. Then I added an assistant, an office of AI agents and a terminal manager, and it became the place where I build almost everything else.
+Atlas is the assistant I use every day to run my life and my projects. I talk or write to it, and everything else opens from its screen: my personal dashboard, my businesses, an office of AI agents and the terminals where I build things.
+
+It started as Personal OS, a dashboard for news, health and money. Atlas grew around it, and now Personal OS is one of its parts.
 
 > The screenshots and the first run use demo data. This is a clean copy of my private repository: no history, no real accounts and no personal notes.
 
-### What's inside
+### What opens from Atlas
 
-| App | What it does |
+| Part | What it does |
 |---|---|
-| **Dashboard** | Home, news and email, health and gym, projects, statistics, and finances with bank statement import |
-| **Atlas** | Voice and text assistant with a 3D brain. It works with free models through OpenRouter or with Claude |
+| **Atlas** | Voice and text assistant with a 3D brain drawn from my notes. It works with free models through OpenRouter or with Claude |
+| **businessOS** | Command centre for my businesses: income, views, followers, what each agent is doing and what needs my decision |
+| **Personal OS** | Personal dashboard: news and email, health and gym, projects, statistics, and finances with bank statement import |
 | **Office** | A building with one team of agents per floor. Floor 1 does research and floor 4 is the video studio |
 | **Terminals** | Runs Claude Code, Codex, OpenCode and PowerShell side by side, one by one or as a team, and shows which one is waiting for me |
-| **Brain** | A live 3D view of my second brain, the Obsidian notes I share with the agents |
 | **Telegram** | Alerts, daily summaries and voice notes on my phone |
+
+**businessOS**, with sample businesses:
+
+![businessOS](docs/img/businessos.jpg)
+
+**Personal OS**, open inside Atlas:
+
+![Personal OS inside Atlas](docs/img/dashboard-en-atlas.jpg)
+
+**The video studio**, one of the Office floors:
+
+![Video studio](docs/img/estudio.jpg)
+
+**Terminals:**
 
 ![Terminals](docs/img/terminales.jpg)
 
@@ -35,8 +51,8 @@ Personal OS is the app I use every day to run my life and my projects. It starte
 
 | | |
 |---|---|
-| ![Home](docs/img/inicio.jpg) | ![Finances](docs/img/finanzas.jpg) |
-| ![Brain](docs/img/cerebro.jpg) | ![Research floor](docs/img/oficina.jpg) |
+| ![Finances inside Atlas](docs/img/finanzas-en-atlas.jpg) | ![Second brain](docs/img/cerebro.jpg) |
+| ![Research floor](docs/img/oficina.jpg) | ![Home](docs/img/inicio.jpg) |
 
 ### How it was made
 
@@ -56,7 +72,7 @@ npm run dev      # http://127.0.0.1:5173, starts with demo data
 npm test
 ```
 
-The video studio floor is included, but the video engine is a separate private project. Setup details are in [docs/INSTALACION.md](docs/INSTALACION.md) (Spanish).
+Atlas is at `/atlas`. The video engine and the detailed business dashboard are separate private projects, so those parts start empty. Setup details are in [docs/INSTALACION.md](docs/INSTALACION.md) (Spanish).
 
 ---
 
@@ -64,20 +80,24 @@ The video studio floor is included, but the video engine is a separate private p
 
 ## Español
 
-Personal OS es la app que uso cada día para llevar mi vida y mis proyectos. Empezó como un panel de noticias, salud y dinero. Después le añadí un asistente, una oficina de agentes de IA y un gestor de terminales, y hoy es el sitio desde el que construyo casi todo lo demás.
+Atlas es el asistente que uso cada día para llevar mi vida y mis proyectos. Le hablo o le escribo, y todo lo demás se abre desde su pantalla: mi panel personal, mis negocios, una oficina de agentes de IA y las terminales donde construyo cosas.
+
+Empezó como Personal OS, un panel de noticias, salud y dinero. Atlas creció a su alrededor y hoy Personal OS es una de sus partes.
 
 > Las capturas y el primer arranque usan datos de demostración. Esta es una copia limpia de mi repositorio privado: sin historial, sin cuentas reales y sin notas personales.
 
-### Qué incluye
+### Qué se abre desde Atlas
 
-| App | Qué hace |
+| Parte | Qué hace |
 |---|---|
-| **Panel** | Inicio, noticias y correo, salud y gimnasio, proyectos, estadísticas y finanzas con importación de extractos del banco |
-| **Atlas** | Asistente de voz y texto con un cerebro en 3D. Funciona con modelos gratuitos de OpenRouter o con Claude |
+| **Atlas** | Asistente de voz y texto con un cerebro en 3D dibujado a partir de mis notas. Funciona con modelos gratuitos de OpenRouter o con Claude |
+| **businessOS** | Centro de mando de mis negocios: ingresos, visualizaciones, seguidores, qué hace cada agente y qué espera mi decisión |
+| **Personal OS** | Panel personal: noticias y correo, salud y gimnasio, proyectos, estadísticas y finanzas con importación de extractos del banco |
 | **Oficina** | Un edificio con un equipo de agentes en cada planta. La 1 investiga y la 4 es el estudio de vídeo |
 | **Terminales** | Abre Claude Code, Codex, OpenCode y PowerShell a la vez, por separado o en equipo, y avisa de cuál me está esperando |
-| **Cerebro** | Vista 3D en directo de mi segundo cerebro, las notas de Obsidian que comparto con los agentes |
 | **Telegram** | Avisos, resúmenes diarios y notas de voz en el móvil |
+
+Las fotos de cada parte están [más arriba](#en).
 
 ### Qué he creado con él
 
@@ -105,4 +125,4 @@ npm run dev      # http://127.0.0.1:5173, arranca con datos de demostración
 npm test
 ```
 
-La planta del estudio está incluida, pero el motor de vídeo es un proyecto privado aparte. La instalación completa está en [docs/INSTALACION.md](docs/INSTALACION.md).
+Atlas está en `/atlas`. El motor de vídeo y el panel detallado de negocios son proyectos privados aparte, así que esas partes empiezan vacías. La instalación completa está en [docs/INSTALACION.md](docs/INSTALACION.md).

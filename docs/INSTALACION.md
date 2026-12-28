@@ -1,4 +1,4 @@
-# Personal OS · Instalación y configuración
+# Atlas y Personal OS · Instalación y configuración
 
 Dashboard personal integral: noticias económicas, correo, nutrición, gimnasio, sueño, calendario, proyectos, finanzas y tiempo digital, en una interfaz oscura premium (azul, violeta y cian).
 
